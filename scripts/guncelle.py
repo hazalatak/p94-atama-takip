@@ -2,13 +2,26 @@
 import json
 import os
 import re
+from io import BytesIO
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
+from pypdf import PdfReader
 
 DATA_FILE = "data.json"
+
+TIMEOUT = (5, 12)
+MAX_LINKS = 80
+MAX_DETAILS = 12
+MAX_PDFS = 2
+MAX_PDF_PAGES = 8
+MAX_ANNOUNCEMENTS = 500
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
+}
 
 SOURCES = [
     {
@@ -43,15 +56,6 @@ SOURCES = [
     }
 ]
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 P94TakipBot/3.0"
-}
-
-TIMEOUT = (5, 10)
-MAX_ANNOUNCEMENTS = 500
-MAX_LINKS_PER_SOURCE = 80
-MAX_DETAILS_PER_SOURCE = 12
-
 KEYWORDS = [
     "kpss",
     "personel alimi",
@@ -60,9 +64,9 @@ KEYWORDS = [
     "sozlesmeli personel",
     "kamu personel",
     "isci alimi",
-    "eleman alimi",
     "atama",
-    "yerlestirme"
+    "yerlestirme",
+    "tercih"
 ]
 
 
@@ -70,16 +74,12 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def normalize_text(text):
+def normalize(text):
     text = str(text).lower()
 
     replacements = {
-        "ı": "i",
-        "ş": "s",
-        "ğ": "g",
-        "ü": "u",
-        "ö": "o",
-        "ç": "c"
+        "ı": "i", "ş": "s", "ğ": "g",
+        "ü": "u", "ö": "o", "ç": "c"
     }
 
     for old, new in replacements.items():
@@ -89,7 +89,7 @@ def normalize_text(text):
 
 
 def load_data():
-    default_data = {
+    default = {
         "lastUpdated": None,
         "announcements": [],
         "listings": [],
@@ -104,19 +104,19 @@ def load_data():
     }
 
     if not os.path.exists(DATA_FILE):
-        return default_data
+        return default
 
-    with open(DATA_FILE, "r", encoding="utf-8") as file:
-        data = json.load(file)
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
 
-    for key, value in default_data.items():
+    for key, value in default.items():
         if key not in data:
             data[key] = value
 
     return data
 
 
-def is_allowed_domain(url, domains):
+def allowed_domain(url, domains):
     host = urlparse(url).hostname or ""
 
     return any(
@@ -126,7 +126,7 @@ def is_allowed_domain(url, domains):
 
 
 def contains_p94(text):
-    text = normalize_text(text)
+    text = normalize(text)
 
     patterns = [
         r"\bkpss\s*p\s*-?\s*94\b",
@@ -139,25 +139,59 @@ def contains_p94(text):
     return any(re.search(pattern, text) for pattern in patterns)
 
 
-def is_relevant_title(title, source_type):
-    title = normalize_text(title)
+def get_page(url):
+    response = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=TIMEOUT
+    )
+
+    response.raise_for_status()
+    response.encoding = response.apparent_encoding
+
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+
+    return soup, soup.get_text(" ", strip=True)
+
+
+def get_title(soup, fallback):
+    for tag in ["h1", "h2"]:
+        heading = soup.find(tag)
+
+        if heading:
+            value = heading.get_text(" ", strip=True)
+
+            if value:
+                return value
+
+    if soup.title:
+        value = soup.title.get_text(" ", strip=True)
+
+        if value:
+            return value
+
+    return fallback or "Kamu personel duyurusu"
+
+
+def relevant_title(title, source_type):
+    title = normalize(title)
 
     if source_type == "osym":
         return (
             "kpss" in title
             and any(word in title for word in [
-                "tercih",
-                "yerlestirme",
-                "sonuc",
-                "kilavuz"
+                "tercih", "yerlestirme", "sonuc", "kilavuz"
             ])
         )
 
-    return any(keyword in title for keyword in KEYWORDS)
+    return any(word in title for word in KEYWORDS)
 
 
-def classify_announcement(title):
-    title = normalize_text(title)
+def classify(title):
+    title = normalize(title)
 
     if "sonuc" in title:
         return "Yerleştirme sonuçları"
@@ -180,135 +214,152 @@ def classify_announcement(title):
     return "KPSS duyurusu"
 
 
-def get_page(url):
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=TIMEOUT
-    )
+def read_pdf(url):
+    try:
+        response = requests.get(
+            url,
+            headers=HEADERS,
+            timeout=TIMEOUT
+        )
 
-    response.raise_for_status()
-    response.encoding = response.apparent_encoding
+        response.raise_for_status()
 
-    soup = BeautifulSoup(response.text, "html.parser")
+        reader = PdfReader(BytesIO(response.content))
 
-    for element in soup(["script", "style", "noscript"]):
-        element.decompose()
+        text = ""
 
-    return soup, soup.get_text(" ", strip=True)
+        for page in reader.pages[:MAX_PDF_PAGES]:
+            text += " " + (page.extract_text() or "")
 
+        return text
 
-def get_title(soup, fallback=""):
-    for tag in ["h1", "h2"]:
-        heading = soup.find(tag)
-
-        if heading:
-            text = heading.get_text(" ", strip=True)
-
-            if text:
-                return text
-
-    if soup.title:
-        title = soup.title.get_text(" ", strip=True)
-
-        if title:
-            return title
-
-    return fallback or "Kamu personel duyurusu"
+    except Exception as error:
+        print("PDF okunamadi:", error)
+        return ""
 
 
-def get_announcements(source):
+def find_pdfs(soup, page_url, domains):
+    pdfs = []
+
+    for link in soup.find_all("a", href=True):
+        url = urljoin(page_url, link["href"])
+
+        if not url.startswith("https://"):
+            continue
+
+        if not allowed_domain(url, domains):
+            continue
+
+        if ".pdf" in url.lower():
+            if url not in pdfs:
+                pdfs.append(url)
+
+        if len(pdfs) >= MAX_PDFS:
+            break
+
+    return pdfs
+
+
+def scan_source(source):
     print("\nKontrol ediliyor:", source["name"])
 
     soup, _ = get_page(source["url"])
 
     found = []
-    seen_urls = set()
-    checked_details = 0
+    seen = set()
+    checked = 0
 
-    for link in soup.find_all("a", href=True):
+    links = soup.find_all("a", href=True)
 
-        if len(found) >= MAX_LINKS_PER_SOURCE:
-            break
-
-        href = link["href"].strip()
-        url = urljoin(source["url"], href)
+    for link in links[:MAX_LINKS]:
+        url = urljoin(source["url"], link["href"])
 
         if not url.startswith("https://"):
             continue
 
-        if not is_allowed_domain(url, source["domains"]):
+        if not allowed_domain(url, source["domains"]):
             continue
 
-        # Kamu İlan sitesindeki ilan detay bağlantılarını özel yakala.
+        title = link.get_text(" ", strip=True).strip()
+
+        if not title:
+            title = link.get("title", "").strip()
+
         is_kamu_detail = (
             source["type"] == "kamuilan"
             and "ilandetay.aspx" in url.lower()
         )
 
-        title = " ".join(
-            link.get_text(" ", strip=True).split()
-        )
-
-        if not title:
-            title = link.get("title", "").strip()
-
         if source["type"] == "kamuilan":
             if not is_kamu_detail:
                 continue
-        elif not is_relevant_title(title, source["type"]):
+        elif not relevant_title(title, source["type"]):
             continue
 
-        if url in seen_urls:
+        if url in seen:
             continue
 
-        seen_urls.add(url)
+        seen.add(url)
 
-        if checked_details >= MAX_DETAILS_PER_SOURCE:
-            continue
+        if checked >= MAX_DETAILS:
+            break
 
-        detail_text = ""
-        detail_checked = False
+        checked += 1
 
         try:
             detail_soup, detail_text = get_page(url)
-            detail_checked = True
-            checked_details += 1
-
             title = get_title(detail_soup, title)
 
         except requests.RequestException as error:
             print("Detay sayfasi okunamadi:", error)
-            checked_details += 1
+            continue
 
-        combined_text = normalize_text(
+        pdf_urls = find_pdfs(
+            detail_soup,
+            url,
+            source["domains"]
+        )
+
+        p94_found = contains_p94(
             title + " " + detail_text
         )
 
-        has_p94 = contains_p94(combined_text)
-        has_kpss = "kpss" in combined_text
+        pdf_p94_found = False
 
-        if not has_p94 and not has_kpss:
-            continue
+        for pdf_url in pdf_urls:
+            print("PDF kontrol ediliyor:", pdf_url)
 
-        if has_p94:
-            verification = "P94 ifadesi ilan metninde bulundu."
-            p94_status = "confirmed"
-        else:
-            verification = (
-                "KPSS ifadesi bulundu. P94 şartı ayrıca doğrulanmalı."
+            pdf_text = read_pdf(pdf_url)
+
+            if contains_p94(pdf_text):
+                pdf_p94_found = True
+
+        if not p94_found and not pdf_p94_found:
+            if "kpss" not in normalize(title + " " + detail_text):
+                continue
+
+        if p94_found:
+            status = "confirmed"
+            evidence = "P94 ifadesi ilan metninde bulundu."
+        elif pdf_p94_found:
+            status = "confirmed"
+            evidence = (
+                "P94 ifadesi bağlantılı PDF belgesinde bulundu. "
+                "Kadro bazında ayrıca kontrol gereklidir."
             )
-            p94_status = "unverified"
+        else:
+            status = "unverified"
+            evidence = "KPSS ifadesi bulundu, P94 doğrulanamadı."
 
         found.append({
             "title": title,
             "url": url,
             "source": source["name"],
-            "category": classify_announcement(title),
+            "category": classify(title),
             "checkedAt": now(),
-            "verification": verification,
-            "p94Status": p94_status,
-            "detailChecked": detail_checked
+            "p94Status": status,
+            "verification": evidence,
+            "pdfUrls": pdf_urls
         })
 
     print("Bulunan aday duyuru:", len(found))
@@ -316,30 +367,12 @@ def get_announcements(source):
     return found
 
 
-def update_old_categories(announcements):
-    for item in announcements:
-        item["category"] = classify_announcement(
-            item.get("title", "")
-        )
-
-        item.setdefault(
-            "verification",
-            "Eski kayıt. P94 şartı yeniden doğrulanmalı."
-        )
-
-        item.setdefault("p94Status", "unverified")
-
-    return announcements
-
-
 def main():
     data = load_data()
 
-    announcements = update_old_categories(
-        data.get("announcements", [])
-    )
+    announcements = data.get("announcements", [])
 
-    existing_by_url = {
+    existing = {
         item.get("url"): item
         for item in announcements
         if item.get("url")
@@ -347,50 +380,64 @@ def main():
 
     new_count = 0
     updated_count = 0
+    errors = []
 
     for source in SOURCES:
         try:
-            items = get_announcements(source)
+            items = scan_source(source)
 
             for item in items:
                 url = item["url"]
 
-                if url in existing_by_url:
-                    existing_by_url[url].update(item)
+                if url in existing:
+                    existing[url].update(item)
                     updated_count += 1
                 else:
                     announcements.insert(0, item)
-                    existing_by_url[url] = item
+                    existing[url] = item
                     new_count += 1
 
         except requests.RequestException as error:
-            print(source["name"], "baglanti hatasi:", error)
+            message = (
+                source["name"] + " baglanti hatasi: " + str(error)
+            )
+
+            print(message)
+            errors.append(message)
 
         except Exception as error:
-            print(source["name"], "kontrol hatasi:", error)
+            message = (
+                source["name"] + " kontrol hatasi: " + str(error)
+            )
+
+            print(message)
+            errors.append(message)
 
     data["announcements"] = announcements[:MAX_ANNOUNCEMENTS]
     data["lastUpdated"] = now()
-
-    with open(DATA_FILE, "w", encoding="utf-8") as file:
-        json.dump(
-            data,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
 
     confirmed = sum(
         1 for item in data["announcements"]
         if item.get("p94Status") == "confirmed"
     )
 
+    data["statistics"]["confirmedP94Announcements"] = confirmed
+
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(
+            data,
+            f,
+            ensure_ascii=False,
+            indent=2
+        )
+
     print("\n========== SONUC ==========")
     print("Yeni duyuru:", new_count)
     print("Guncellenen duyuru:", updated_count)
     print("Toplam duyuru:", len(data["announcements"]))
     print("P94 ifadesi bulunan:", confirmed)
-    print("Veri dosyasi guncellendi.")
+    print("Kaynak hatasi:", len(errors))
+    print("Veri dosyasi kaydedildi.")
     print("===========================")
 
 
