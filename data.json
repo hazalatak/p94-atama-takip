@@ -1,6 +1,17 @@
 {
-  "lastUpdated": "2026-12-30T15:20:05.132927+00:00",
+  "lastUpdated": "2026-12-30T15:53:29.515879+00:00",
   "announcements": [
+    {
+      "title": "KPSS : Kamu Personel Seçme Sınavı",
+      "url": "https://www.osym.gov.tr/SinavGrubu/Index/3",
+      "source": "ÖSYM",
+      "category": "Personel alımı",
+      "checkedAt": "2026-12-30T15:53:13.781349+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti henuz dogrulanamadi.",
+      "p94Status": "unverified",
+      "detailChecked": true,
+      "pdfUrls": []
+    },
     {
       "title": "25 Kasım 2026 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı",
       "url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi",
@@ -86,27 +97,36 @@
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
       "source": "ÖSYM",
       "category": "Tercih duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774626+00:00",
-      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
-      "p94Status": "unverified"
+      "checkedAt": "2026-12-30T15:53:14.864815+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti henuz dogrulanamadi.",
+      "p94Status": "unverified",
+      "detailChecked": true,
+      "pdfUrls": []
     },
     {
       "title": "29 Aralık 2026 KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
       "source": "ÖSYM",
       "category": "Tercih duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774657+00:00",
-      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
-      "p94Status": "unverified"
+      "checkedAt": "2026-12-30T15:53:15.896918+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti henuz dogrulanamadi.",
+      "p94Status": "unverified",
+      "detailChecked": true,
+      "pdfUrls": []
     },
     {
       "title": "29 Aralık 2026 KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar-2",
       "source": "ÖSYM",
       "category": "Tercih kılavuzu",
-      "checkedAt": "2026-12-30T14:52:02.774682+00:00",
-      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
-      "p94Status": "unverified"
+      "checkedAt": "2026-12-30T15:53:24.162336+00:00",
+      "verification": "P94 ifadesi HTML veya PDF metninde bulundu.",
+      "p94Status": "confirmed",
+      "detailChecked": true,
+      "pdfUrls": [
+        "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf",
+        "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+      ]
     },
     {
       "title": "28 Aralık 2026 KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşların Kadro ve Pozisyonlarına Yerleştirme Sonuçlarına İlişkin Sayısal Bilgiler",
