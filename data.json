@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T16:05:30.581551+00:00",
+  "lastUpdated": "2026-12-30T16:14:27.649746+00:00",
   "announcements": [
     {
       "title": "KPSS : Kamu Personel Seçme Sınavı",
@@ -97,35 +97,39 @@
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
       "source": "ÖSYM",
       "category": "Tercih duyurusu",
-      "checkedAt": "2026-12-30T16:05:12.013504+00:00",
-      "verification": "KPSS ifadesi bulundu. P94 şartı ayrıca doğrulanmalı.",
+      "checkedAt": "2026-12-30T16:14:10.609329+00:00",
+      "verification": "KPSS ifadesi bulundu, P94 doğrulanamadı.",
       "p94Status": "unverified",
       "detailChecked": true,
-      "pdfUrls": []
+      "pdfUrls": [
+        "https://dokuman.osym.gov.tr/pdfdokuman/yasakli-ve-izinli-belgeler.pdf                                                                                                                                                                                                                                                                                                                                                                                                                                               "
+      ]
     },
     {
       "title": "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
       "source": "ÖSYM",
       "category": "Tercih duyurusu",
-      "checkedAt": "2026-12-30T16:05:13.457400+00:00",
-      "verification": "KPSS ifadesi bulundu. P94 şartı ayrıca doğrulanmalı.",
+      "checkedAt": "2026-12-30T16:14:12.273583+00:00",
+      "verification": "KPSS ifadesi bulundu, P94 doğrulanamadı.",
       "p94Status": "unverified",
       "detailChecked": true,
-      "pdfUrls": []
+      "pdfUrls": [
+        "https://dokuman.osym.gov.tr/pdfdokuman/yasakli-ve-izinli-belgeler.pdf                                                                                                                                                                                                                                                                                                                                                                                                                                               "
+      ]
     },
     {
       "title": "KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar-2",
       "source": "ÖSYM",
       "category": "Tercih kılavuzu",
-      "checkedAt": "2026-12-30T16:05:15.422316+00:00",
-      "verification": "KPSS ifadesi bulundu. P94 şartı ayrıca doğrulanmalı.",
-      "p94Status": "unverified",
+      "checkedAt": "2026-12-30T16:14:16.447328+00:00",
+      "verification": "P94 ifadesi bağlantılı PDF belgesinde bulundu. Kadro bazında ayrıca kontrol gereklidir.",
+      "p94Status": "confirmed",
       "detailChecked": true,
       "pdfUrls": [
-        "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf",
-        "https://dokuman.osym.gov.tr/web/2026/12/tablo-1-orj7s2-29124503.pdf"
+        "https://dokuman.osym.gov.tr/pdfdokuman/yasakli-ve-izinli-belgeler.pdf                                                                                                                                                                                                                                                                                                                                                                                                                                               ",
+        "https://dokuman.osym.gov.tr/web/2026/12/genel-bilgiler-6aqtc2-29124432.pdf"
       ]
     },
     {
@@ -133,10 +137,14 @@
       "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
       "source": "ÖSYM",
       "category": "Yerleştirme sonuçları",
-      "checkedAt": "2026-12-30T16:05:16.258630+00:00",
-      "verification": "KPSS ifadesi bulundu. P94 şartı ayrıca doğrulanmalı.",
+      "checkedAt": "2026-12-30T16:14:21.853476+00:00",
+      "verification": "KPSS ifadesi bulundu, P94 doğrulanamadı.",
       "p94Status": "unverified",
-      "detailChecked": true
+      "detailChecked": true,
+      "pdfUrls": [
+        "https://dokuman.osym.gov.tr/pdfdokuman/yasakli-ve-izinli-belgeler.pdf                                                                                                                                                                                                                                                                                                                                                                                                                                               ",
+        "https://dokuman.osym.gov.tr/web/2026/12/kpss-20262-yerlestirme-sonuclarina-liskin-sayisal-bilgiler-ydb1hn-28144603.pdf"
+      ]
     },
     {
       "title": "KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Sonuçları Açıklandı | T.C. Ölçme, Seçme ve Yerleştirme Merkezi Başkanlığı",
@@ -230,6 +238,7 @@
     "activeListings": 0,
     "totalQuota": 0,
     "applicationCount": null,
-    "announcedResults": 0
+    "announcedResults": 0,
+    "confirmedP94Announcements": 1
   }
 }
