@@ -1,96 +1,202 @@
 {
-  "lastUpdated": "2026-12-30T14:52:02.775550+00:00",
+  "lastUpdated": "2026-12-30T15:20:05.132927+00:00",
   "announcements": [
+    {
+      "title": "25 Kasım 2026 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT) Sınavı Sonuçları Açıklandı",
+      "url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-sinavi-sonuclari-aciklandi",
+      "source": "ÖSYM",
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T15:19:46.290068+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "30 Ekim 2026 2026-KPSS Ön Lisans Sınavı: Sınav Sonuçları Açıklandı",
+      "url": "https://www.osym.gov.tr/2026-kpss-on-lisans-sinavi-sinav-sonuclari-aciklandi",
+      "source": "ÖSYM",
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T15:19:47.428963+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "7 Ekim 2026 2026-KPSS Lisans Sınavı Sonuçlarına İlişkin Sayısal Bilgiler",
+      "url": "https://www.osym.gov.tr/2026-kpss-lisans-sinavi-sonuclarina-iliskin-sayisal-bilgiler",
+      "source": "ÖSYM",
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T15:19:48.371066+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "7 Ekim 2026 2026-KPSS Lisans Sınavı (Genel Yetenek-Genel Kültür ve Alan Bilgisi): Sınav Sonuçları Açıklandı",
+      "url": "https://www.osym.gov.tr/2026-kpss-lisans-sinavi-genel-yetenek-genel-kultur-ve-alan-bilgisi-sinav-sonuclari-aciklandi",
+      "source": "ÖSYM",
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T15:19:49.348340+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "22 Eylül 2026 2026-KPSS Din Hizmetleri Alan Bilgisi (DHBT): Kılavuzlar ve Başvuru Bilgileri",
+      "url": "https://www.osym.gov.tr/2026-kpss-din-hizmetleri-alan-bilgisi-dhbt-kilavuzlar-ve-basvuru-bilgileri",
+      "source": "ÖSYM",
+      "category": "KPSS duyurusu",
+      "checkedAt": "2026-12-30T15:19:50.234861+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "27 Ağustos 2026 2026-KPSS Ortaöğretim: Kılavuz ve Başvuru Bilgileri",
+      "url": "https://www.osym.gov.tr/2026-kpss-ortaogretim-kilavuz-ve-basvuru-bilgileri",
+      "source": "ÖSYM",
+      "category": "KPSS duyurusu",
+      "checkedAt": "2026-12-30T15:19:50.907250+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "29 Temmuz 2026 2026-KPSS Ön Lisans: Kılavuz ve Başvuru Bilgileri",
+      "url": "https://www.osym.gov.tr/2026-kpss-on-lisans-kilavuz-ve-basvuru-bilgileri",
+      "source": "ÖSYM",
+      "category": "KPSS duyurusu",
+      "checkedAt": "2026-12-30T15:19:51.589910+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
+    {
+      "title": "30 Haziran 2026 2026-KPSS Lisans: Kılavuz ve Başvuru Bilgileri",
+      "url": "https://www.osym.gov.tr/2026kpss-lisans-kilavuz-ve-basvuru-bilgileri",
+      "source": "ÖSYM",
+      "category": "KPSS duyurusu",
+      "checkedAt": "2026-12-30T15:19:58.428215+00:00",
+      "verification": "KPSS ifadesi bulundu. P94 sarti ayrica kontrol edilmeli.",
+      "p94Status": "unverified",
+      "detailChecked": true
+    },
     {
       "title": "30 Aralık 2026 KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi-20261230092040714",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774626+00:00"
+      "category": "Tercih duyurusu",
+      "checkedAt": "2026-12-30T14:52:02.774626+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "29 Aralık 2026 KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Personel Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-personel-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774657+00:00"
+      "category": "Tercih duyurusu",
+      "checkedAt": "2026-12-30T14:52:02.774657+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "29 Aralık 2026 KPSS-2026/3: Sağlık Bakanlığının Sözleşmeli Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
       "url": "https://www.osym.gov.tr/kpss-20263-saglik-bakanliginin-sozlesmeli-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar-2",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774682+00:00"
+      "category": "Tercih kılavuzu",
+      "checkedAt": "2026-12-30T14:52:02.774682+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "28 Aralık 2026 KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşların Kadro ve Pozisyonlarına Yerleştirme Sonuçlarına İlişkin Sayısal Bilgiler",
       "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774696+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774696+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "28 Aralık 2026 KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Sonuçları Açıklandı",
       "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774708+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774708+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "17 Aralık 2026 KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
       "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774721+00:00"
+      "category": "Tercih kılavuzu",
+      "checkedAt": "2026-12-30T14:52:02.774721+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "17 Aralık 2026 KPSS-2026/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
       "url": "https://www.osym.gov.tr/kpss-20262-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774731+00:00"
+      "category": "Tercih duyurusu",
+      "checkedAt": "2026-12-30T14:52:02.774731+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "24 Temmuz 2026 KPSS-2026/1: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Sonuçları Açıklandı",
       "url": "https://www.osym.gov.tr/kpss-20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774904+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774904+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "24 Temmuz 2026 KPSS-2026/1: Bazı Kamu Kurum ve Kuruluşların Kadro ve Pozisyonlarına Yerleştirme Sonuçlarına İlişkin Sayısal Bilgiler",
       "url": "https://www.osym.gov.tr/kpss-20261-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774916+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774916+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "3 Temmuz 2026 KPSS-2026/1: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Tercih Kılavuzu ve Tablolar",
       "url": "https://www.osym.gov.tr/kpss20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-tercih-kilavuzu-ve-tablolar",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774931+00:00"
+      "category": "Tercih kılavuzu",
+      "checkedAt": "2026-12-30T14:52:02.774931+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "2 Temmuz 2026 KPSS-2026/1: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Yapmak İçin Adaylardan Tercih Alınması",
       "url": "https://www.osym.gov.tr/kpss20261-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-yapmak-icin-adaylardan-tercih-alinmasi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774941+00:00"
+      "category": "Tercih duyurusu",
+      "checkedAt": "2026-12-30T14:52:02.774941+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "7 Ocak 2026 KPSS-2025/2: Bazı Kamu Kurum ve Kuruluşların Kadro ve Pozisyonlarına Yerleştirme Sonuçlarına İlişkin Sayısal Bilgiler",
       "url": "https://www.osym.gov.tr/kpss20252-bazi-kamu-kurum-ve-kuruluslarin-kadro-ve-pozisyonlarina-yerlestirme-sonuclarina-iliskin-sayisal-bilgiler",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774960+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774960+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     },
     {
       "title": "7 Ocak 2026 KPSS-2025/2: Bazı Kamu Kurum ve Kuruluşlarının Kadro ve Pozisyonlarına Yerleştirme Sonuçları Açıklandı",
       "url": "https://www.osym.gov.tr/kpss20252-bazi-kamu-kurum-ve-kuruluslarinin-kadro-ve-pozisyonlarina-yerlestirme-sonuclari-aciklandi",
       "source": "ÖSYM",
-      "category": "İncelenecek KPSS duyurusu",
-      "checkedAt": "2026-12-30T14:52:02.774970+00:00"
+      "category": "Yerleştirme sonuçları",
+      "checkedAt": "2026-12-30T14:52:02.774970+00:00",
+      "verification": "Eski kayit. P94 sarti yeniden dogrulanmali.",
+      "p94Status": "unverified"
     }
   ],
   "listings": [],
