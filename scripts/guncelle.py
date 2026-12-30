@@ -42,18 +42,36 @@ def veri_yukle():
     }
 
 
+
 def pdf_indir_ve_oku(url):
     print("PDF indiriliyor:", url)
 
+    pdf_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/pdf,*/*",
+        "Referer": "https://www.osym.gov.tr/"
+    }
+
     response = requests.get(
-        url,
-        headers=HEADERS,
+        url.strip(),
+        headers=pdf_headers,
         timeout=TIMEOUT
     )
+
     response.raise_for_status()
 
+    print("HTTP durumu:", response.status_code)
+    print("İçerik türü:", response.headers.get("Content-Type"))
+    print("Dosya boyutu:", len(response.content))
+    print("İlk karakterler:", repr(response.content[:80]))
+
     if not response.content.startswith(b"%PDF"):
-        raise ValueError("Bağlantı geçerli bir PDF döndürmedi.")
+        raise ValueError(
+            "PDF indirilemedi. Sunucu PDF yerine farklı içerik gönderdi."
+        )
 
     reader = PdfReader(BytesIO(response.content))
 
@@ -63,7 +81,6 @@ def pdf_indir_ve_oku(url):
         metinler.append(page.extract_text() or "")
 
     return "\n".join(metinler)
-
 
 def sayiyi_duzelt(deger):
     if not deger:
