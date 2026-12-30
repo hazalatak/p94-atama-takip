@@ -96,8 +96,8 @@ def satirlari_ayikla(metin):
     listings = []
     satirlar = metin.splitlines()
 
-    # ÖSYM tercih kodları genellikle 10 hanelidir.
-    kod_deseni = re.compile(r"^\s*(\d{10})\s+(.*)$")
+    # ÖSYM tercih kodları genellikle 9 hanelidir.
+    kod_deseni = re.compile(r"^\s*(\d{9})\s+(.*)$")
 
     for satir in satirlar:
         eslesme = kod_deseni.match(satir)
