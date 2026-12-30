@@ -146,7 +146,8 @@ def main():
 
     try:
         metin = pdf_indir_ve_oku(TABLE_URL)
-
+        print("\nPDF METIN ONIZLEME:")
+        print(repr(metin[:3000]))
         if "ORTAÖĞRETİM" not in metin.upper():
             raise ValueError(
                 "PDF içinde ortaöğretim başlığı doğrulanamadı."
