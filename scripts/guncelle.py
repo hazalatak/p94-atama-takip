@@ -1,4 +1,4 @@
-
+```python
 import json
 import os
 import re
@@ -7,7 +7,6 @@ from io import BytesIO
 
 import requests
 from pypdf import PdfReader
-from bs4 import BeautifulSoup
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_FILE = os.path.join(BASE_DIR, "data.json")
@@ -16,10 +15,6 @@ TABLE_URL = (
     "https://dokuman.osym.gov.tr/web/2026/12/"
     "tablo-1-orj7s2-29124503.pdf"
 )
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0"
-}
 
 TIMEOUT = (10, 40)
 
@@ -42,22 +37,18 @@ def veri_yukle():
     }
 
 
-
 def pdf_indir_ve_oku(url):
     print("PDF indiriliyor:", url)
 
-    pdf_headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-        ),
+    headers = {
+        "User-Agent": "Mozilla/5.0",
         "Accept": "application/pdf,*/*",
         "Referer": "https://www.osym.gov.tr/"
     }
 
     response = requests.get(
-        url.strip(),
-        headers=pdf_headers,
+        url,
+        headers=headers,
         timeout=TIMEOUT
     )
 
@@ -66,12 +57,9 @@ def pdf_indir_ve_oku(url):
     print("HTTP durumu:", response.status_code)
     print("İçerik türü:", response.headers.get("Content-Type"))
     print("Dosya boyutu:", len(response.content))
-    print("İlk karakterler:", repr(response.content[:80]))
 
     if not response.content.startswith(b"%PDF"):
-        raise ValueError(
-            "PDF indirilemedi. Sunucu PDF yerine farklı içerik gönderdi."
-        )
+        raise ValueError("Sunucudan geçerli PDF alınamadı.")
 
     reader = PdfReader(BytesIO(response.content))
 
@@ -82,22 +70,15 @@ def pdf_indir_ve_oku(url):
 
     return "\n".join(metinler)
 
-def sayiyi_duzelt(deger):
-    if not deger:
-        return 0
-
-    try:
-        return int(deger)
-    except ValueError:
-        return 0
-
 
 def satirlari_ayikla(metin):
     listings = []
     satirlar = metin.splitlines()
 
-    # ÖSYM tercih kodları genellikle 9 hanelidir.
-    kod_deseni = re.compile(r"^\s*(\d{9})\s+(.*)$")
+    # 9 haneli ÖSYM kodu ve ardından SB kodu aranır.
+    kod_deseni = re.compile(
+        r"^\s*(\d{9})\s+(\d+)\s+(.+)$"
+    )
 
     for satir in satirlar:
         eslesme = kod_deseni.match(satir)
@@ -106,25 +87,15 @@ def satirlari_ayikla(metin):
             continue
 
         kod = eslesme.group(1)
-        kalan = eslesme.group(2).strip()
+        sb_kodu = eslesme.group(2)
+        kalan = eslesme.group(3).strip()
 
         if not kalan:
             continue
 
-        # Sayfa başlıklarını ve tablo dışı satırları atla.
-        if "ÖSYM" in kalan.upper():
-            continue
-
-        # PDF metninde sütunlar boşluklarla ayrılmış olabilir.
-        parcalar = re.split(r"\s{2,}", kalan)
-
-        if len(parcalar) < 3:
-            continue
-
-        # Alanlar kesin olarak ayrıştırılamıyorsa
-        # yanlış bilgi üretmek yerine ham metni sakla.
         listings.append({
             "preferenceCode": kod,
+            "institutionCode": sb_kodu,
             "rawText": kalan,
             "institution": None,
             "position": None,
@@ -133,7 +104,11 @@ def satirlari_ayikla(metin):
             "scoreType": "KPSSP94",
             "source": "ÖSYM KPSS-2026/3 Tablo 1",
             "sourceUrl": TABLE_URL,
-            "verification": "ÖSYM ortaöğretim tablosundan alındı; alanlar kontrol edilmeli."
+            "verification": (
+                "ÖSYM ortaöğretim tablosundan alındı. "
+                "Kurum, pozisyon, şehir ve kontenjan "
+                "alanları henüz ayrıştırılmadı."
+            )
         })
 
     return listings
@@ -146,8 +121,7 @@ def main():
 
     try:
         metin = pdf_indir_ve_oku(TABLE_URL)
-        print("\nPDF METIN ONIZLEME:")
-        print(repr(metin[:3000]))
+
         if "ORTAÖĞRETİM" not in metin.upper():
             raise ValueError(
                 "PDF içinde ortaöğretim başlığı doğrulanamadı."
@@ -155,12 +129,13 @@ def main():
 
         yeni_listings = satirlari_ayikla(metin)
 
+        print("Bulunan tercih kodu:", len(yeni_listings))
+
         if not yeni_listings:
             raise ValueError(
                 "PDF okundu ancak tercih kodu bulunamadı."
             )
 
-        # Aynı tercih kodunu ikinci kez ekleme.
         mevcut = {
             str(item.get("preferenceCode"))
             for item in data.get("listings", [])
@@ -177,6 +152,7 @@ def main():
         data["lastUpdated"] = simdi()
 
         data.setdefault("statistics", {})
+
         data["statistics"]["activeListings"] = len(
             data.get("listings", [])
         )
@@ -201,7 +177,6 @@ def main():
             )
 
         print("PDF başarıyla okundu.")
-        print("Bulunan tercih kodu:", len(yeni_listings))
         print("Yeni eklenen kayıt:", eklenen)
         print("Toplam kayıt:", len(data["listings"]))
 
@@ -212,3 +187,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
